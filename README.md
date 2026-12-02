@@ -1,132 +1,51 @@
 # React Tutorial Explore
 
-A React + Vite learning project. It contains a product list that uses the DummyJSON API (with debounced search and a favorites filter) and a simple counter built with Redux Toolkit, `useSelector` and `useDispatch`.
+A React + Vite project where I practice core React topics, one small project at a time.
 
-![Screenshot](Dummy-Product.png)
+![Product list screenshot](Dummy-Product.png)
 
-## Features
+![Nested router screenshot](react-nested-router.png)
 
-### Product List
+## Projects
 
-- Lists the first 10 products from the API as cards (image, title, description, price, brand).
-- Search by product name. The request is sent 500 ms after the user stops typing.
-- Add or remove a product from favorites with the heart button on each card.
-- **All / Favorites** toggle to show either the full list or only the favorited products.
-- "No favorites yet" message when the Favorites view is empty.
-- Loading and error messages for API requests.
-- Responsive card grid.
+| Project | What it shows | Folder |
+|---|---|---|
+| **Product List** | Fetching from the DummyJSON API, debounced search, favorites filter | [`DummyProductProject`](src/components/DummyProductProject/) |
+| **Redux Counter & Users** | Redux Toolkit slices, `useSelector`, `useDispatch`, `createAsyncThunk` | [`src/redux`](src/redux/) |
+| **Router Pages** | Header menu, 404 page, nested routes under About | [`RouterDomProject`](src/components/RouterDomProject/) |
+| Currency converter, Todo list | Earlier practice projects | [`src/components`](src/components/) |
 
-Favorites are kept in component state only, so they reset when the page is refreshed.
+## Key Concepts
 
-### Redux Toolkit Counter
+**Redux Toolkit**
+- `createSlice` defines state, reducers and actions in one place.
+- `configureStore` takes each slice's `reducer`, not the slice object.
+- `createAsyncThunk` handles API calls; `extraReducers` catches its `pending` / `fulfilled` / `rejected` states.
 
-- Shows a counter value stored in the Redux store.
-- **Arttır** (increment) and **Azalt** (decrement) buttons change the value by dispatching actions.
-
-## Redux Toolkit Usage
-
-The Redux code lives in [`src/redux/`](src/redux/).
-
-**1. Create a slice** ([`counterSlice.jsx`](src/redux/counterSlice.jsx)). `createSlice` generates the reducer and the action creators together:
+**React Router**
+- `BrowserRouter` wraps the app, `Routes` + `Route` map URLs to components, `path="*"` catches unknown URLs.
+- `NavLink` highlights the active page without reloading.
+- Nested routes: child `Route`s go inside a parent `Route`, and the parent renders them with `<Outlet />`.
 
 ```jsx
-export const counterSlice = createSlice({
-  name: "counter",
-  initialState: { value: 0 },
-  reducers: {
-    increment: (state) => { state.value = state.value + 1 },
-    decrement: (state) => { state.value = state.value - 1 },
-  },
-})
-
-export const { increment, decrement } = counterSlice.actions
-export default counterSlice.reducer
+<Route path="/about" element={<About />}>
+  <Route path="employee" element={<EmployeeAbout />} />  {/* /about/employee */}
+  <Route path="company" element={<CompanyAbout />} />    {/* /about/company */}
+</Route>
 ```
-
-**2. Create the store** ([`store.jsx`](src/redux/store.jsx)). Pass the slice's **reducer** (the default export), not the slice object:
-
-```jsx
-import counterReducer from "./counterSlice"
-
-export const store = configureStore({
-  reducer: { counter: counterReducer },
-})
-```
-
-Passing the slice object instead (`counter: counterSlice`) causes the error *"Store does not have a valid reducer"*.
-
-**3. Provide the store** ([`main.jsx`](src/main.jsx)). Wrap the app with `Provider` so every component can reach the store:
-
-```jsx
-<Provider store={store}>
-  <App />
-</Provider>
-```
-
-**4. Read and update state in a component** ([`App.jsx`](src/App.jsx)):
-
-```jsx
-const dispatch = useDispatch()
-const { value } = useSelector((store) => store.counter)
-
-<button onClick={() => dispatch(increment())}>Arttır</button>
-<button onClick={() => dispatch(decrement())}>Azalt</button>
-```
-
-- `useSelector` reads a piece of the store state. The component re-renders when that piece changes.
-- `useDispatch` returns the `dispatch` function, which sends an action such as `increment()` to the store.
 
 ## Tech Stack
 
-- [React](https://react.dev/) 19
-- [Vite](https://vite.dev/) 8 with `@vitejs/plugin-react`
-- [Redux Toolkit](https://redux-toolkit.js.org/) and [React Redux](https://react-redux.js.org/) for global state
-- [Axios](https://axios-http.com/) for HTTP requests
-- [React Icons](https://react-icons.github.io/react-icons/) (Font Awesome set)
-- Plain CSS (one file per feature)
-- ESLint with the React Hooks and React Refresh plugins
-
-## Data Source
-
-Product data comes from the free [DummyJSON](https://dummyjson.com) API:
-
-- `GET /products?limit=10`
-- `GET /products/search?q=<term>`
+React 19, Vite, Redux Toolkit, React Router 7, Axios, React Icons, plain CSS.
 
 ## Getting Started
 
 ```bash
-# 1. Clone the repository
-git clone <your-repo-url>
+git clone https://github.com/RkyErtm/react-tutorial-explore.git
 cd react-tutorial-explore
-
-# 2. Install dependencies
 npm install
-
-# 3. Create a .env file in the project root
-#    VITE_DUMMY_URL=https://dummyjson.com
-
-# 4. Start the dev server
+echo "VITE_DUMMY_URL=https://dummyjson.com" > .env
 npm run dev
 ```
 
-Restart the dev server after changing `.env`, because Vite only reads it on startup.
-
-Other scripts: `npm run build`, `npm run preview`, `npm run lint`.
-
-`App.jsx` currently renders the Redux counter. To see the product list, render `<ProductList />` from `src/components/DummyProductProject/ProductList.jsx` in `App.jsx`. The currency converter and todo components are earlier practice projects kept in the repo.
-
-## What I Learned
-
-- Fetching data with Axios inside `async` functions and `useEffect`.
-- Managing `loading` and `error` state around requests.
-- Debouncing a search input with `setTimeout` and the `useEffect` cleanup function.
-- Lifting state up: the `favorites` array lives in `ProductList` and reaches each card through props and a callback.
-- Deriving a filtered list during render instead of storing it in state.
-- Updating arrays immutably (`filter` and spread) instead of mutating them.
-- Reading environment variables in Vite with `import.meta.env`.
-- Creating a slice with `createSlice`, which generates the reducer and the action creators.
-- Setting up a store with `configureStore` and providing it to the app with `Provider`.
-- Reading state with `useSelector` and sending actions with `useDispatch`.
-- The store needs the slice's `reducer`, not the slice object.
-- Reducers in Redux Toolkit can write `state.value = ...` directly, because Immer turns those changes into a new immutable state.
+`App.jsx` currently renders the Router pages. To see another project, render its main component in `App.jsx`.
