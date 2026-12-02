@@ -1,13 +1,24 @@
-import { useDispatch, useSelector } from "react-redux";
 import "./App.css";
-import { decrement, increment } from "./redux/counterSlice";
-import UserList from "./components/AsyncThunkProject/UserList";
+import { Routes, Route } from "react-router-dom";
+import Home from "./components/RouterDomProject/Home";
+import About from "./components/RouterDomProject/About";
+import Products from "./components/RouterDomProject/Products";
+import Contact from "./components/RouterDomProject/Contact";
+import NotFound from "./components/RouterDomProject/NotFound";
+import Header from "./components/RouterDomProject/Header";
 
 function App() {
 
   return (
     <div>
-      <UserList />
+      <Header />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/products" element={<Products />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </div>
   );
 }

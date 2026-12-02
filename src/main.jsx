@@ -1,13 +1,12 @@
 import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
 import "./index.css";
-import { store } from "./redux/store.jsx";
-import { Provider } from "react-redux";
-
+import { BrowserRouter } from "react-router-dom";
 createRoot(document.getElementById("root")).render(
-    <Provider store={store}>
+    // React router dom v6 ile birlikte BrowserRouter ile App componentini sarmalayarak kullanıyoruz. Bu sayede App componenti içerisindeki Route'lar çalışacaktır.
+    <BrowserRouter>
         <App />
+    </BrowserRouter>
 
-    </Provider>
 
 );
