@@ -1,0 +1,35 @@
+:root {
+    --color-primary: #4579f5;
+    --color-primary-hover: #2f63e0;
+    --color-secondary: #27252c;
+    --color-background: #f3f1eb;
+    --color-surface: #ffffff;
+    --color-ecru: #e4dfd0;
+    --color-control: #dcdbe0;
+
+    --color-text: #27252c;
+    --color-text-muted: #8a8890;
+    --color-border: #e2dfd7;
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Manrope', sans-serif;
+
+    --radius-sm: 4px;
+    --radius-md: 12px;
+    --radius-lg: 24px;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+}

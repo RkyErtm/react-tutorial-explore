@@ -2,11 +2,3 @@ body {
   margin: 0;
   padding: 0;
 }
-
-.todo-container {
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 48px 16px;
-  box-sizing: border-box;
-  font-family: "Segoe UI", system-ui, sans-serif;
-}
