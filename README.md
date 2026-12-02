@@ -2,9 +2,11 @@
 
 A React + Vite project where I practice core React topics, one small project at a time.
 
-![Product list screenshot](Dummy-Product.png)
+![Home page](home.png)
 
-![Nested router screenshot](react-nested-router.png)
+| Nested routes (About) | Product list (DummyJSON API) |
+|---|---|
+| ![Nested router](react-nested-router.png) | ![Product list](Dummy-Product.png) |
 
 ## Projects
 
@@ -12,7 +14,7 @@ A React + Vite project where I practice core React topics, one small project at 
 |---|---|---|
 | **Product List** | Fetching from the DummyJSON API, debounced search, favorites filter | [`DummyProductProject`](src/components/DummyProductProject/) |
 | **Redux Counter & Users** | Redux Toolkit slices, `useSelector`, `useDispatch`, `createAsyncThunk` | [`src/redux`](src/redux/) |
-| **Router Pages** | Header menu, 404 page, nested routes under About | [`RouterDomProject`](src/components/RouterDomProject/) |
+| **Router Pages** | Header menu, 404 page, nested routes under About, product detail pages with `useParams` / `useNavigate` | [`RouterDomProject`](src/components/RouterDomProject/) |
 | Currency converter, Todo list | Earlier practice projects | [`src/components`](src/components/) |
 
 ## Key Concepts
@@ -32,6 +34,15 @@ A React + Vite project where I practice core React topics, one small project at 
   <Route path="employee" element={<EmployeeAbout />} />  {/* /about/employee */}
   <Route path="company" element={<CompanyAbout />} />    {/* /about/company */}
 </Route>
+```
+
+- Dynamic routes: `:id` in the path is read with `useParams()`. `useNavigate()` changes the page from code, such as a button click or `navigate(-1)` to go back.
+
+```jsx
+<Route path="/product-details/:id" element={<ProductDetails />} />
+
+const { id } = useParams()                         // "/product-details/2" → id = "2" (string)
+navigate(`/product-details/${product.id}`)         // from the product card
 ```
 
 ## Tech Stack

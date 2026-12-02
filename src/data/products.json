@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "name": "Computer",
+        "price": 1000,
+        "description": "A high-performance computer suitable for gaming and professional work.",
+        "color": "Black",
+        "weight": "2.5 kg"
+    },
+    {
+        "id": 2,
+        "name": "Phone",
+        "price": 500,
+        "description": "A high-performance smartphone suitable for everyday use and communication.",
+        "color": "Silver",
+        "weight": "0.2 kg"
+    },
+    {
+        "id": 3,
+        "name": "Tablet",
+        "price": 300,
+        "description": "A high-performance tablet suitable for entertainment and productivity.",
+        "color": "White",
+        "weight": "0.5 kg"
+    }
+]

@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link, NavLink } from "react-router";
-import '../../css/header.css'
+import '../../../css/header.css'
 
 function Header() {
     return (

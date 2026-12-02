@@ -1,5 +1,5 @@
 import { NavLink, useLocation, useOutlet } from "react-router-dom"
-import '../../css/about.css'
+import "../../../css/about.css"
 
 function About() {
     const location = useLocation(); // O anki URL bilgisini verir
@@ -12,7 +12,7 @@ function About() {
                 <span className="about-badge">Parent Route: /about</span>
                 <h1 className="about-title">About</h1>
                 <p className="about-url">
-                    Şu anki adres: <code>{location.pathname}</code>
+                    Current URL: <code>{location.pathname}</code>
                 </p>
 
                 <nav className="about-tabs">
@@ -28,7 +28,7 @@ function About() {
                     outlet
                 ) : (
                     <p className="about-empty">
-                        Bir sekme seç. Seçilen child route'un component'i bu alanda görünecek.
+                        Select a tab. The selected child route's component will appear here.
                     </p>
                 )}
             </div>
