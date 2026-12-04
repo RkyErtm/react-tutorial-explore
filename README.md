@@ -2,7 +2,7 @@
 
 A small e-commerce app built with React + Vite to practice the fundamentals: Redux Toolkit, React Router and MUI.
 
-Products come from the [FakeStore API](https://fakestoreapi.com). The design follows the [Roobinium Wear](https://dribbble.com/shots/27858549-Roobinium-Wear-Fashion-Ecommerce-Website-Product-Experience) concept on Dribbble.
+Products come from the [FakeStore API](https://fakestoreapi.com).
 
 | Light theme | Dark theme |
 |---|---|
