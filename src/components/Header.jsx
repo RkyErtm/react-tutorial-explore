@@ -3,9 +3,15 @@ import { CiShoppingBasket } from "react-icons/ci";
 import { IoMdMoon } from "react-icons/io";
 import { CiLight } from "react-icons/ci";
 import { useEffect, useState } from 'react';
+import { Badge, IconButton } from '@mui/material';
+import { useSelector } from 'react-redux';
+import BasketDrawer from './BasketDrawer';
 
 function Header() {
     const [isDark, setIsDark] = useState(false);
+    const [openDrawer, setOpenDrawer] = useState(false);
+    const { products } = useSelector((store) => store.basket);
+    const basketCount = products.reduce((total, product) => total + product.count, 0);
 
     useEffect(() => {
         document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
@@ -21,15 +27,13 @@ function Header() {
                 ruukie<span className="header-logo-accent">.store</span>
             </a>
 
-            <p className="header-tagline">Ruukie / Studio Goods</p>
-
-            <nav className="header-nav">
-                <a href="#" className="header-nav-link">Collection</a>
-                <a href="#" className="header-nav-link header-nav-link-muted">About</a>
-            </nav>
-
             <div className="header-icon">
-                <CiShoppingBasket className="header-nav-icon" />
+                <IconButton aria-label={`Basket, ${basketCount} items`} onClick={() => setOpenDrawer(true)}>
+                    <Badge badgeContent={basketCount} color="primary">
+                        <CiShoppingBasket className="header-nav-icon" />
+                    </Badge>
+                </IconButton>
+                <BasketDrawer open={openDrawer} toggle={() => setOpenDrawer(false)} products={products} />
                 {
                     isDark ?
                         (<CiLight className="header-nav-icon" onClick={changeTheme} />) :

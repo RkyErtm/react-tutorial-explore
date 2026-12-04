@@ -1,53 +1,82 @@
-# React Tutorial Explore
+# ruukie.store
 
-A React + Vite project where I practice core React topics, one small project at a time.
+A small e-commerce app built with React + Vite to practice the fundamentals: Redux Toolkit, React Router and MUI.
 
-![Home page](home.png)
+Products come from the [FakeStore API](https://fakestoreapi.com). The design follows the [Roobinium Wear](https://dribbble.com/shots/27858549-Roobinium-Wear-Fashion-Ecommerce-Website-Product-Experience) concept on Dribbble.
 
-| Nested routes (About) | Product list (DummyJSON API) |
+| Light theme | Dark theme |
 |---|---|
-| ![Nested router](react-nested-router.png) | ![Product list](Dummy-Product.png) |
+| ![Home page, light theme](home.png) | ![Home page, dark theme](home-dark.png) |
 
-## Projects
+| Product detail | Basket drawer |
+|---|---|
+| ![Product detail](detail-page.png) | ![Basket drawer](drawer.png) |
 
-| Project | What it shows | Folder |
+## Features
+
+- Product list with live search by title or category
+- Product detail page with a quantity selector
+- Basket in a side drawer: change quantity, remove items, see the subtotal
+- Basket saved in `localStorage`, so it survives a page refresh
+- Global loading backdrop and alert messages
+- Light and dark theme
+
+## What I Practiced
+
+| Topic | Where | How it is used |
 |---|---|---|
-| **Product List** | Fetching from the DummyJSON API, debounced search, favorites filter | [`DummyProductProject`](src/components/DummyProductProject/) |
-| **Redux Counter & Users** | Redux Toolkit slices, `useSelector`, `useDispatch`, `createAsyncThunk` | [`src/redux`](src/redux/) |
-| **Router Pages** | Header menu, 404 page, nested routes under About, product detail pages with `useParams` / `useNavigate` | [`RouterDomProject`](src/components/RouterDomProject/) |
-| Currency converter, Todo list | Earlier practice projects | [`src/components`](src/components/) |
+| **Redux Toolkit** | [`src/redux`](src/redux/) | Three slices: `product`, `basket`, `app`. `createAsyncThunk` fetches products and `extraReducers` handles `pending` / `fulfilled` / `rejected`. |
+| **React Router** | [`RouterConfig.jsx`](src/config/RouterConfig.jsx) | `Routes` + `Route` for the home page and `/product-detail/:id`. |
+| **useParams / useNavigate** | [`ProductDetail.jsx`](src/components/ProductDetail.jsx), [`Product.jsx`](src/components/Product.jsx) | Read the product `id` from the URL. Go to the detail page from a card, and go back with `navigate(-1)`. |
+| **MUI Backdrop** | [`Loading.jsx`](src/components/Loading.jsx) | Covers the page while products load, opened by `loading` in the store. |
+| **MUI Drawer** | [`BasketDrawer.jsx`](src/components/BasketDrawer.jsx) | Basket panel that opens from the header icon. |
+| **MUI Snackbar + Alert** | [`Alert.jsx`](src/components/Alert.jsx) | One global alert, shown from any page with `dispatch(showAlert(...))`. |
+| **MUI Badge, Container** | [`Header.jsx`](src/components/Header.jsx), [`PageContainer.jsx`](src/container/PageContainer.jsx) | Basket item count and page width. |
 
-## Key Concepts
+Nested routes with `<Outlet />` were practiced in an earlier version of this repo. See commit [`b382de1`](https://github.com/RkyErtm/react-tutorial-explore/tree/b382de1).
 
-**Redux Toolkit**
-- `createSlice` defines state, reducers and actions in one place.
-- `configureStore` takes each slice's `reducer`, not the slice object.
-- `createAsyncThunk` handles API calls; `extraReducers` catches its `pending` / `fulfilled` / `rejected` states.
+## Key Patterns
 
-**React Router**
-- `BrowserRouter` wraps the app, `Routes` + `Route` map URLs to components, `path="*"` catches unknown URLs.
-- `NavLink` highlights the active page without reloading.
-- Nested routes: child `Route`s go inside a parent `Route`, and the parent renders them with `<Outlet />`.
+**Global UI from Redux.** `Loading` and `Alert` are rendered once in `App.jsx` and read their state from the store, so any component can trigger them.
 
 ```jsx
-<Route path="/about" element={<About />}>
-  <Route path="employee" element={<EmployeeAbout />} />  {/* /about/employee */}
-  <Route path="company" element={<CompanyAbout />} />    {/* /about/company */}
-</Route>
+dispatch(showAlert({ message: 'Added to basket' }));
+dispatch(showAlert({ message: 'Removed from basket', severity: 'error' }));
 ```
 
-- Dynamic routes: `:id` in the path is read with `useParams()`. `useNavigate()` changes the page from code, such as a button click or `navigate(-1)` to go back.
+**Derived state for search.** The filtered list is calculated on each render, not stored in a separate state.
 
 ```jsx
-<Route path="/product-details/:id" element={<ProductDetails />} />
+const filteredProducts = products.filter((product) =>
+    product.title.toLowerCase().includes(searchTerm.toLowerCase())
+);
+```
 
-const { id } = useParams()                         // "/product-details/2" → id = "2" (string)
-navigate(`/product-details/${product.id}`)         // from the product card
+**Dynamic route.** The URL `id` is a string, so it is converted before comparing.
+
+```jsx
+<Route path="/product-detail/:id" element={<ProductDetail />} />
+
+const { id } = useParams();
+if (selectedProduct.id !== parseInt(id)) return null;
+```
+
+## Project Structure
+
+```
+src/
+├── components/   Header, ProductList, Product, ProductDetail, BasketDrawer, Loading, Alert
+├── config/       RouterConfig
+├── container/    PageContainer
+├── css/          One CSS file per component
+├── pages/        Home
+├── redux/        store + productSlice, basketSlice, appSlice
+└── index.css     Global colors, fonts and the dark theme
 ```
 
 ## Tech Stack
 
-React 19, Vite, Redux Toolkit, React Router 7, Axios, React Icons, plain CSS.
+React 19, Vite, Redux Toolkit, React Router 7, MUI, Axios, React Icons, plain CSS with CSS variables.
 
 ## Getting Started
 
@@ -55,8 +84,7 @@ React 19, Vite, Redux Toolkit, React Router 7, Axios, React Icons, plain CSS.
 git clone https://github.com/RkyErtm/react-tutorial-explore.git
 cd react-tutorial-explore
 npm install
-echo "VITE_DUMMY_URL=https://dummyjson.com" > .env
 npm run dev
 ```
 
-`App.jsx` currently renders the Router pages. To see another project, render its main component in `App.jsx`.
+The earlier practice projects (currency converter, todo list, DummyJSON product list, router pages) are in the git history. See commit [`1046ea2`](https://github.com/RkyErtm/react-tutorial-explore/tree/1046ea2).

@@ -1,0 +1,40 @@
+.header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 32px;
+    padding: 28px 0 20px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-logo {
+    justify-self: start;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.header-logo-accent {
+    color: var(--color-primary);
+}
+
+.header-icon {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-nav-icon {
+    font-size: 24px;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.header-nav-icon:hover {
+    color: var(--color-primary);
+}

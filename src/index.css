@@ -1,11 +1,14 @@
 :root {
     --color-primary: #4579f5;
     --color-primary-hover: #2f63e0;
+    --color-primary-soft: rgba(69, 121, 245, 0.15);
     --color-secondary: #27252c;
     --color-background: #f3f1eb;
     --color-surface: #ffffff;
     --color-ecru: #e4dfd0;
     --color-control: #dcdbe0;
+    --color-danger: #e5484d;
+    --color-danger-soft: rgba(229, 72, 77, 0.12);
 
     --color-text: #27252c;
     --color-text-muted: #8a8890;

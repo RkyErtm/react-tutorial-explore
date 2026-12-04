@@ -1,7 +1,10 @@
+import { useNavigate } from 'react-router-dom';
 import '../css/Product.css';
 
 function Product({ product }) {
     const { id, title, price, description, category, image } = product;
+
+    const navigate = useNavigate();
 
     return (
         <article className="product-card">
@@ -18,7 +21,7 @@ function Product({ product }) {
 
             <div className="product-card-footer">
                 <span className="product-card-price">${price.toFixed(2)}</span>
-                <button className="product-card-button">View details</button>
+                <button className="product-card-button" onClick={() => navigate(`/product-detail/${id}`)}>View details</button>
             </div>
         </article>
     )

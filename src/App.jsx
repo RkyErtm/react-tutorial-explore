@@ -1,4 +1,4 @@
-import "./App.css";
+import Alert from "./components/Alert";
 import Header from "./components/Header";
 import Loading from "./components/Loading";
 import RouterConfig from "./config/RouterConfig";
@@ -12,6 +12,7 @@ function App() {
         <Header />
         <RouterConfig />
         <Loading />
+        <Alert />
       </PageContainer>
     </div>
   );
