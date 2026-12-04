@@ -6,8 +6,16 @@ function Product({ product }) {
 
     const navigate = useNavigate();
 
+    const goToDetail = () => {
+        navigate(`/product-detail/${id}`);
+    }
+
+    const handleKeyDown = (e) => {
+        if (e.key === 'Enter') goToDetail();
+    }
+
     return (
-        <article className="product-card">
+        <article className="product-card" onClick={goToDetail} onKeyDown={handleKeyDown} tabIndex={0} role="link" aria-label={title}>
             <div className="product-card-image">
                 <img src={image} alt={title} />
             </div>
@@ -21,7 +29,7 @@ function Product({ product }) {
 
             <div className="product-card-footer">
                 <span className="product-card-price">${price.toFixed(2)}</span>
-                <button className="product-card-button" onClick={() => navigate(`/product-detail/${id}`)}>View details</button>
+                <span className="product-card-button">View details</span>
             </div>
         </article>
     )
