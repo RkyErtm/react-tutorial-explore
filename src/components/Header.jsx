@@ -18,7 +18,7 @@ function Header() {
     return (
         <header className="header">
             <a href="/" className="header-logo">
-                ruukie<span className="header-logo-accent">.wear</span>
+                ruukie<span className="header-logo-accent">.store</span>
             </a>
 
             <p className="header-tagline">Ruukie / Studio Goods</p>

@@ -21,6 +21,9 @@ export const productSlice = createSlice({
         builder.addCase(getAllProducts.pending, (state) => {
             state.loading = true;
         });
+        builder.addCase(getAllProducts.rejected, (state) => {
+            state.loading = false;
+        });
         builder.addCase(getAllProducts.fulfilled, (state, action) => {
             state.products = action.payload;
             state.loading = false;

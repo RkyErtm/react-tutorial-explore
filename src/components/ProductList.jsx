@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { getAllProducts } from '../redux/slices/productSlice';
+import Product from './Product';
 
 function ProductList() {
     const dispatch = useDispatch();
@@ -10,8 +11,10 @@ function ProductList() {
         dispatch(getAllProducts())
     }, [])
     return (
-        <div>
-
+        <div className="product-list">
+            {products.map((product) => (
+                <Product key={product.id} product={product} />
+            ))}
         </div>
     )
 }
