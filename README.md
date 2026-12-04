@@ -33,7 +33,7 @@ Products come from the [FakeStore API](https://fakestoreapi.com). The design fol
 | **MUI Snackbar + Alert** | [`Alert.jsx`](src/components/Alert.jsx) | One global alert, shown from any page with `dispatch(showAlert(...))`. |
 | **MUI Badge, Container** | [`Header.jsx`](src/components/Header.jsx), [`PageContainer.jsx`](src/container/PageContainer.jsx) | Basket item count and page width. |
 
-Nested routes with `<Outlet />` were practiced in an earlier version of this repo. See commit [`b382de1`](https://github.com/RkyErtm/react-tutorial-explore/tree/b382de1).
+Nested routes with `<Outlet />` were practiced in an earlier version of this repo. See commit [`b382de1`](https://github.com/RkyErtm/ruukie-store-react/tree/b382de1).
 
 ## Key Patterns
 
@@ -81,10 +81,10 @@ React 19, Vite, Redux Toolkit, React Router 7, MUI, Axios, React Icons, plain CS
 ## Getting Started
 
 ```bash
-git clone https://github.com/RkyErtm/react-tutorial-explore.git
-cd react-tutorial-explore
+git clone https://github.com/RkyErtm/ruukie-store-react.git
+cd ruukie-store-react
 npm install
 npm run dev
 ```
 
-The earlier practice projects (currency converter, todo list, DummyJSON product list, router pages) are in the git history. See commit [`1046ea2`](https://github.com/RkyErtm/react-tutorial-explore/tree/1046ea2).
+The earlier practice projects (currency converter, todo list, DummyJSON product list, router pages) are in the git history. See commit [`1046ea2`](https://github.com/RkyErtm/ruukie-store-react/tree/1046ea2).
