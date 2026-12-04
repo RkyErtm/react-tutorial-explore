@@ -4,6 +4,8 @@ A small e-commerce app built with React + Vite to practice the fundamentals: Red
 
 Products come from the [FakeStore API](https://fakestoreapi.com).
 
+**[Live demo → ruukie-store.vercel.app](https://ruukie-store.vercel.app/)**
+
 | Light theme | Dark theme |
 |---|---|
 | ![Home page, light theme](home.png) | ![Home page, dark theme](home-dark.png) |
