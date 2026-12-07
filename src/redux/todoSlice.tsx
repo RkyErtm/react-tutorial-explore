@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { TodoInitialState, TodoType } from "../types/Types";
+import type { FilterType, TodoInitialState, TodoType } from "../types/Types";
 
 const getTodosFromStorage = (): TodoType[] => {
     const saved = localStorage.getItem('todos');
@@ -7,7 +7,8 @@ const getTodosFromStorage = (): TodoType[] => {
 }
 
 const initialState: TodoInitialState = {
-    todos: getTodosFromStorage()
+    todos: getTodosFromStorage(),
+    filter: 'all'
 }
 
 export const todoSlice = createSlice({
@@ -31,9 +32,12 @@ export const todoSlice = createSlice({
             if (todo) {
                 todo.done = !todo.done;
             }
+        },
+        setFilter: (state: TodoInitialState, action: PayloadAction<FilterType>) => {
+            state.filter = action.payload;
         }
     }
 })
 
-export const { createTodo, removeTodoById, updateTodo, toggleTodo } = todoSlice.actions;
+export const { createTodo, removeTodoById, updateTodo, toggleTodo, setFilter } = todoSlice.actions;
 export default todoSlice.reducer;

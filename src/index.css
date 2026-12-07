@@ -9,6 +9,8 @@
     --pencil-light: #8b8a85;
     --pencil-faint: rgba(74, 74, 72, 0.18);
     --eraser: rgba(255, 255, 255, 0.55);
+    --highlight: rgba(255, 236, 140, 0.55);
+    --tape: rgba(214, 205, 180, 0.75);
     --font-hand: 'Kalam', cursive;
     --font-title: 'Caveat', cursive;
     --line-height: 40px;

@@ -2,6 +2,7 @@ import { useAppSelector } from "./redux/hooks";
 import "./App.css";
 import TodoCreate from "./components/TodoCreate";
 import TodoList from "./components/TodoList";
+import TodoFilter from "./components/TodoFilter";
 function App() {
   const { todos } = useAppSelector((state) => state.todo);
 
@@ -29,6 +30,7 @@ function App() {
         </header>
 
         <TodoCreate />
+        <TodoFilter />
         <TodoList />
       </section>
     </main>
