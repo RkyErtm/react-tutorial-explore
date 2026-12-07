@@ -1,75 +1,59 @@
-# React + TypeScript + Vite
+# Notebook Todo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small todo app that looks like a page from a paper notebook. I built it to learn **TypeScript** with **Redux Toolkit**.
 
-Currently, two official plugins are available:
+![Todo list](src/assets/pages/base.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Edit a task | Confirm before erasing |
+|---|---|
+| ![Edit mode](src/assets/pages/update.png) | ![Delete dialog](src/assets/pages/delete.png) |
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Add, edit, complete and erase tasks
+- Filter by **All / Active / Done**
+- Completed tasks move to the bottom of the list
+- Tasks are saved in `localStorage`
+- Sticky-note dialogs for an empty task and for erasing
 
-## Expanding the ESLint configuration
+## What I Learned
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+**TypeScript**
+- Typing data with `interface`, for example `TodoType` with `id`, `content` and `done`.
+- Union types limit a value to a few options: `type FilterType = 'all' | 'active' | 'done'`.
+- `Record<FilterType, string>` makes sure every filter has a message.
+- Typing props, events and actions: `KeyboardEvent<HTMLInputElement>`, `PayloadAction<string>`.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+**Redux Toolkit**
+- One `todoSlice` holds the todos and the active filter.
+- Reducers can change state directly (`todo.done = !todo.done`) because Redux Toolkit uses Immer.
+- Typed hooks `useAppDispatch` and `useAppSelector` are created once, so the state type is never written again.
+- `store.subscribe` saves the todos to `localStorage` after every change, so the reducers stay pure.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```ts
+export const useAppDispatch = useDispatch.withTypes<AppDispatch>();
+export const useAppSelector = useSelector.withTypes<RootState>();
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+**React**
+- Derived state: the filtered and sorted list is calculated on each render, not stored.
+- `useRef` puts the cursor back in the input after a dialog closes.
+- `useId` gives each dialog a unique id.
+- Callback props: the dialog calls `onConfirm`, and `TodoItem` decides what to delete.
+- `crypto.randomUUID()` creates unique ids.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+**MUI**
+- `Dialog` with custom styles through `slotProps`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Tech Stack
 
+React 19, TypeScript, Redux Toolkit, MUI, React Icons, Vite.
+
+## Getting Started
+
+```bash
+git clone https://github.com/RkyErtm/react-tutorial-explore.git
+cd react-tutorial-explore
+npm install
+npm run dev
 ```
