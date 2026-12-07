@@ -5,6 +5,7 @@ import { removeTodoById, toggleTodo, updateTodo } from '../redux/todoSlice';
 import { useState } from 'react';
 import { GiCheckMark } from "react-icons/gi";
 import { TfiClose } from 'react-icons/tfi';
+import ConfirmDeleteDialog from './ConfirmDeleteDialog';
 
 interface TodoItemProps {
     todo: TodoType;
@@ -14,7 +15,13 @@ function TodoItem({ todo }: TodoItemProps) {
     const { id, content, done } = todo;
     const [isEdit, setIsEdit] = useState<boolean>(false);
     const [editedContent, setEditedContent] = useState<string>(content);
+    const [isConfirmOpen, setIsConfirmOpen] = useState<boolean>(false);
     const dispatch = useAppDispatch();
+
+    const confirmDelete = () => {
+        setIsConfirmOpen(false);
+        dispatch(removeTodoById(id));
+    }
 
     const saveEdit = () => {
         if (editedContent.trim().length === 0) return;
@@ -63,9 +70,16 @@ function TodoItem({ todo }: TodoItemProps) {
                 }
 
                 <button className="todo-action todo-action-erase"
-                    onClick={() => dispatch(removeTodoById(todo.id))}
+                    onClick={() => setIsConfirmOpen(true)}
                 >erase</button>
             </div>
+
+            <ConfirmDeleteDialog
+                open={isConfirmOpen}
+                content={content}
+                onCancel={() => setIsConfirmOpen(false)}
+                onConfirm={confirmDelete}
+            />
         </li>
     )
 }
