@@ -1,8 +1,13 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { TodoInitialState, TodoType } from "../types/Types";
 
+const getTodosFromStorage = (): TodoType[] => {
+    const saved = localStorage.getItem('todos');
+    return saved ? JSON.parse(saved) : [];
+}
+
 const initialState: TodoInitialState = {
-    todos: []
+    todos: getTodosFromStorage()
 }
 
 export const todoSlice = createSlice({

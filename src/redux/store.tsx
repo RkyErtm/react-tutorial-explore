@@ -6,6 +6,9 @@ export const store = configureStore({
         todo: todoReducer
     }
 })
+store.subscribe(() => {
+    localStorage.setItem('todos', JSON.stringify(store.getState().todo.todos));
+});
 export type RootState = ReturnType<typeof store.getState>
 export type AppDispatch = typeof store.dispatch
 export type AppStore = typeof store
