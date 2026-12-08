@@ -1,12 +1,14 @@
 import "./App.css";
-import useCounter from "./hooks/useCounter.js";
+import useCopyToClipboard from "./hooks/useCopyToClipboard.js";
 function App() {
-  const { count, increase, decrease } = useCounter();
+  const [copied, copy] = useCopyToClipboard("GoodBye World!");
   return (
-    <div>
-      <div>{count}</div>
-      <button onClick={increase}>Arttır</button>
-      <button onClick={decrease}>Azalt</button>
+    <div style={{ margin: "20px" }}>
+      {copied && "Copied!"}
+      <br />
+      <button onClick={copy}>Copy</button>
+      <br />
+      <input type="text" placeholder="paste" />
     </div>
   );
 }
