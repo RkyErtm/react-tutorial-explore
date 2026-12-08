@@ -1,6 +1,9 @@
 import "./App.css";
+import RegisterForm from "./components/RegisterForm";
 function App() {
-  return <div style={{ margin: "20px" }}></div>;
+  return (
+    <RegisterForm></RegisterForm>
+  );
 }
 
 export default App;

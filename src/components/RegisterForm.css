@@ -1,0 +1,379 @@
+/* ---------- Color palette (made from the aurora colors) ---------- */
+.register-page {
+  /* Aurora colors (c0–c3 from the link) */
+  --peach: #f4a98a;
+  --apricot: #f8cdb3;
+  --sand: #fbe6d4;
+  --cream: #fff7ef;
+
+  /* Interface colors */
+  --text: #3b2a22; /* dark brown: titles and text */
+  --text-muted: #8a6f62; /* small text, placeholder */
+  --accent: #e07a55; /* terracotta: button, checkbox */
+  --accent-dark: #c25f3c; /* button hover */
+  --border: #efd6c6;
+  --error: #c2413b;
+}
+
+/* ---------- Page ---------- */
+.register-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+}
+
+/* ---------- Aurora background ---------- */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+/* Big, blurry color spots move slowly and make the aurora effect */
+.aurora-blob {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.88; /* intensity from the link */
+  will-change: transform;
+}
+
+.blob-1 {
+  top: -20vmax;
+  left: -15vmax;
+  background: var(--peach);
+  animation: drift-1 34s ease-in-out infinite alternate;
+}
+
+.blob-2 {
+  top: -10vmax;
+  right: -20vmax;
+  background: var(--apricot);
+  animation: drift-2 40s ease-in-out infinite alternate;
+}
+
+.blob-3 {
+  bottom: -25vmax;
+  left: 10vmax;
+  background: var(--sand);
+  animation: drift-3 46s ease-in-out infinite alternate;
+}
+
+.blob-4 {
+  bottom: -20vmax;
+  right: -10vmax;
+  width: 45vmax;
+  height: 45vmax;
+  background: var(--peach);
+  opacity: 0.6;
+  animation: drift-4 38s ease-in-out infinite alternate;
+}
+
+@keyframes drift-1 {
+  to {
+    transform: translate(25vw, 20vh) scale(1.15);
+  }
+}
+@keyframes drift-2 {
+  to {
+    transform: translate(-20vw, 25vh) scale(0.9);
+  }
+}
+@keyframes drift-3 {
+  to {
+    transform: translate(15vw, -20vh) scale(1.2);
+  }
+}
+@keyframes drift-4 {
+  to {
+    transform: translate(-25vw, -15vh) scale(1.1);
+  }
+}
+
+/* Light grain texture (grain from the link): an SVG noise filter */
+.aurora-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Stop the animation for users who want less motion */
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob {
+    animation: none;
+  }
+}
+
+/* ---------- Card (frosted glass) ---------- */
+.register-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 32px;
+  box-sizing: border-box;
+  background: rgba(255, 250, 245, 0.62);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  box-shadow:
+    0 1px 2px rgba(59, 42, 34, 0.04),
+    0 20px 50px rgba(194, 95, 60, 0.14);
+}
+
+.register-header {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.register-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.register-header p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Fields ---------- */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-field input {
+  width: 100%;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+}
+
+.form-field input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.form-field input:hover {
+  border-color: var(--apricot);
+}
+
+.form-field input:focus {
+  background: #ffffff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(244, 169, 138, 0.35);
+}
+
+/* Classes for showing Yup errors */
+.form-field.has-error input {
+  border-color: var(--error);
+  background: #fff4f2;
+}
+
+.form-field.has-error input:focus {
+  box-shadow: 0 0 0 4px rgba(194, 65, 59, 0.15);
+}
+
+.form-field.has-error label {
+  color: var(--error);
+}
+
+/* Error message: a "!" icon and a soft fade-in animation */
+.form-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--error);
+  animation: error-in 0.2s ease-out;
+}
+
+.form-error::before {
+  content: "!";
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--error);
+  border-radius: 50%;
+}
+
+@keyframes error-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-error {
+    animation: none;
+  }
+}
+
+/* ---------- Show/hide password ---------- */
+.input-wrapper {
+  position: relative;
+}
+
+/* Make space for the eye icon on the right */
+.input-wrapper input {
+  padding-right: 46px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+
+.password-toggle:hover {
+  color: var(--accent);
+  background: rgba(244, 169, 138, 0.18);
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.form-field.has-error .password-toggle {
+  color: var(--error);
+}
+
+/* Checkbox and its error, one under the other */
+.form-checkbox-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-checkbox-field.has-error .form-checkbox label {
+  color: var(--error);
+}
+
+.form-checkbox-field.has-error .form-checkbox input {
+  outline: 2px solid var(--error);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- Checkbox ---------- */
+.form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.form-checkbox input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+.form-checkbox label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ---------- Button ---------- */
+.register-button {
+  margin-top: 8px;
+  padding: 13px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--peach) 0%, var(--accent) 100%);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(224, 122, 85, 0.35);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    background 0.15s;
+}
+
+.register-button:hover {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+  box-shadow: 0 10px 24px rgba(224, 122, 85, 0.45);
+  transform: translateY(-1px);
+}
+
+.register-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(224, 122, 85, 0.3);
+}
+
+.register-button:focus-visible {
+  outline: 3px solid rgba(224, 122, 85, 0.45);
+  outline-offset: 2px;
+}
